@@ -171,6 +171,7 @@ textarea:focus-visible {
     background: linear-gradient(135deg, #0D3839 0%, #16514F 55%, #0F3D3E 100%);
     color: var(--white);
     padding: 3.5rem 0 4rem;
+    overflow: hidden;
 }
 
 .hero-title {
@@ -725,10 +726,26 @@ textarea:focus-visible {
     }
 }
 
-/* Small phone adjustments */
+/* Small phone adjustments (tested down to 375px width) */
 @media (max-width: 576px) {
     .hero-section {
         padding: 2.25rem 0 2.75rem;
+    }
+
+    .surface-card {
+        padding: 1.15rem;
+    }
+
+    .doctor-card {
+        flex-wrap: wrap;
+    }
+
+    .doctor-card .doctor-book-wrap {
+        width: 100%;
+    }
+
+    .doctor-card .doctor-book-wrap .btn {
+        width: 100%;
     }
 
     .token-stack {
@@ -737,11 +754,11 @@ textarea:focus-visible {
     }
 
     .token-back-2 {
-        transform: translate(12px, -8px);
+        transform: translate(10px, -6px);
     }
 
     .token-back-1 {
-        transform: translate(6px, -4px);
+        transform: translate(5px, -3px);
     }
 
     .dept-bar-label {

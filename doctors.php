@@ -121,7 +121,7 @@ $doctors = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             </p>
                         </div>
 
-                        <div class="flex-shrink-0">
+                        <div class="flex-shrink-0 doctor-book-wrap">
                             <a href="register_form.php?department_id=<?php echo (int)$doctor['department_id']; ?>&amp;doctor_id=<?php echo (int)$doctor['id']; ?>"
                                class="btn btn-guras btn-sm px-3 py-2">
                                 Book

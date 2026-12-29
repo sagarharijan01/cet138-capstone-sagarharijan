@@ -63,6 +63,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!ctype_digit($old['doctor_id'])) {
         $errors[] = 'Please select a doctor.';
+    } else {
+        $doc_check = $pdo->prepare('SELECT COUNT(*) FROM doctors WHERE id = ?');
+        $doc_check->execute([(int)$old['doctor_id']]);
+        if ($doc_check->fetchColumn() == 0) {
+            $errors[] = 'Selected doctor was not found.';
+        }
     }
     $date_obj = DateTime::createFromFormat('Y-m-d', $old['appointment_date']);
     if (!$date_obj || $date_obj->format('Y-m-d') !== $old['appointment_date']) {

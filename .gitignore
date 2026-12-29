@@ -3,3 +3,8 @@ design/
 PROMPT.md
 GITHUB_GUIDE.md
 START_HERE.md
+
+# Secrets and local files
+.env
+*.log
+.vscode/

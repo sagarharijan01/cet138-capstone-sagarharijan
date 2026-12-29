@@ -1,0 +1,792 @@
+/* SwasthyaCare custom stylesheet */
+
+/* Brand colour variables */
+:root {
+    --pine: #0F3D3E;       /* navbar, headings, dark sections */
+    --pine-dark: #0A2C2D;  /* deeper shade for gradients and shadows */
+    --guras: #B8235A;      /* rhododendron: main buttons, errors */
+    --guras-dark: #8A1842; /* button bottom shadow */
+    --sayapatri: #F2A900;  /* marigold: small highlights only */
+    --sayapatri-dark: #C28700;
+    --mist: #EDF3F1;       /* page background */
+    --ink: #172A2B;        /* body text */
+    --line: #CFDEDA;       /* borders */
+    --white: #FFFFFF;
+}
+
+/* Base page layout and typography */
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: "Mukta", sans-serif;
+    background-color: var(--mist);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, .heading-font {
+    font-family: "Bricolage Grotesque", "Mukta", sans-serif;
+    color: var(--pine);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Visible focus outline for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--sayapatri);
+    outline-offset: 2px;
+}
+
+/* Shared navbar */
+.site-navbar {
+    background-color: var(--pine);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.85rem 0;
+}
+
+.site-brand {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--white) !important;
+    letter-spacing: -0.02em;
+}
+
+.brand-nepali,
+.brand-tag {
+    font-family: "Mukta", sans-serif;
+    color: var(--sayapatri);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: 0.35rem;
+}
+
+.site-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: 6px;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.site-navbar .nav-link.nav-logout {
+    color: var(--sayapatri);
+    font-weight: 600;
+}
+
+.site-navbar .nav-link.nav-logout:hover {
+    color: var(--white);
+    background-color: rgba(242, 169, 0, 0.2);
+}
+
+.site-toggler {
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.site-toggler .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Buttons with solid bottom shadow and pressed effect */
+.btn-guras {
+    background-color: var(--guras);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.65rem 1.35rem;
+    box-shadow: 0 4px 0 var(--guras-dark);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-guras:hover {
+    background-color: #A01E4E;
+    color: var(--white);
+}
+
+.btn-guras:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--guras-dark);
+}
+
+.btn-sayapatri {
+    background-color: var(--sayapatri);
+    color: var(--ink);
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 0.65rem 1.35rem;
+    box-shadow: 0 4px 0 var(--sayapatri-dark);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-sayapatri:hover {
+    background-color: #DF9B00;
+    color: var(--ink);
+}
+
+.btn-sayapatri:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--sayapatri-dark);
+}
+
+.btn-pine-outline {
+    background-color: var(--white);
+    color: var(--pine);
+    border: 2px solid var(--pine);
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.5rem 1.1rem;
+    box-shadow: 0 3px 0 var(--pine);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.btn-pine-outline:hover {
+    background-color: var(--pine);
+    color: var(--white);
+}
+
+.btn-pine-outline:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--pine);
+}
+
+/* Home hero section */
+.hero-section {
+    background: linear-gradient(135deg, #0D3839 0%, #16514F 55%, #0F3D3E 100%);
+    color: var(--white);
+    padding: 3.5rem 0 4rem;
+}
+
+.hero-title {
+    color: var(--white);
+    font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+    line-height: 1.12;
+}
+
+.hero-subtitle {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.15rem;
+    max-width: 30rem;
+}
+
+.symptom-chip {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--ink);
+    border: 2px solid var(--sayapatri);
+    border-radius: 999px;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--sayapatri-dark);
+    transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.symptom-chip:hover {
+    background-color: #FFF8E6;
+    color: var(--pine);
+    transform: translateY(-2px);
+}
+
+.ambulance-line {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.95rem;
+}
+
+.ambulance-number {
+    color: var(--sayapatri);
+}
+
+/* Signature element: OPD token slip */
+.token-stage {
+    perspective: 1100px;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+.token-stack {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    transform-style: preserve-3d;
+    transform: rotateY(-14deg) rotateX(6deg);
+}
+
+.token-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+}
+
+.token-back-1 {
+    background-color: #DDEBE7;
+    transform: translate(16px, -8px) translateZ(-24px);
+}
+
+.token-back-2 {
+    background-color: var(--sayapatri);
+    transform: translate(32px, -16px) translateZ(-48px);
+}
+
+.token-slip {
+    position: relative;
+    background-color: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.token-header {
+    background-color: var(--guras);
+    color: var(--white);
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+}
+
+.token-number-box {
+    text-align: center;
+    padding: 1.5rem 1rem 1.1rem;
+}
+
+.token-number {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--pine);
+}
+
+.token-caption {
+    color: #4A6465;
+    font-size: 0.95rem;
+    margin-top: 0.35rem;
+}
+
+/* Dashed tear line with round notches on each side */
+.token-tear {
+    position: relative;
+    border-top: 2px dashed var(--line);
+    margin: 0 0.75rem;
+}
+
+.token-tear::before,
+.token-tear::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--mist);
+    border-radius: 50%;
+}
+
+.hero-section .token-tear::before,
+.hero-section .token-tear::after {
+    background-color: #124645;
+}
+
+.token-tear::before {
+    left: -22px;
+}
+
+.token-tear::after {
+    right: -22px;
+}
+
+.token-details {
+    padding: 1rem 1.25rem 1.25rem;
+    font-size: 0.98rem;
+}
+
+.token-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+}
+
+.token-row span {
+    color: #536C6D;
+}
+
+.token-row strong {
+    color: var(--ink);
+    text-align: right;
+}
+
+/* Home departments strip */
+.departments-section {
+    background-color: var(--white);
+    padding: 3.5rem 0;
+}
+
+.dept-link {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 1rem 0 0.75rem;
+    border-top: 4px solid var(--pine);
+    transition: transform 0.15s ease;
+}
+
+.dept-link.accent-sayapatri {
+    border-top-color: var(--sayapatri);
+}
+
+.dept-link.accent-guras {
+    border-top-color: var(--guras);
+}
+
+.dept-link:hover {
+    transform: translateY(-3px);
+}
+
+.dept-link h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+}
+
+.dept-link p {
+    color: #4A6465;
+    margin-bottom: 0;
+    font-size: 0.96rem;
+}
+
+/* Home 3-step strip */
+.steps-section {
+    background-color: var(--pine);
+    color: var(--white);
+    padding: 3rem 0;
+}
+
+.step-num {
+    font-family: "Bricolage Grotesque", sans-serif;
+    color: var(--sayapatri);
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+}
+
+.steps-section h3 {
+    color: var(--white);
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+
+.steps-section p {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0;
+}
+
+/* White card surface used on forms, doctor cards, dashboard */
+.surface-card {
+    background-color: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 6px 0 rgba(15, 61, 62, 0.08);
+    padding: 1.5rem;
+}
+
+/* Second motif: arched Newari window for doctor initials & login */
+.doctor-arch {
+    width: 78px;
+    height: 92px;
+    background-color: var(--pine);
+    border: 4px solid var(--sayapatri);
+    border-radius: 42px 42px 4px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sayapatri);
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.login-arch {
+    width: 150px;
+    height: 185px;
+    background-color: var(--pine);
+    border: 5px solid var(--sayapatri);
+    border-radius: 80px 80px 6px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    color: var(--sayapatri);
+    font-size: 4rem;
+    font-weight: 800;
+}
+
+.doctor-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-card:hover,
+.doctor-card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 18px rgba(15, 61, 62, 0.14);
+}
+
+/* Forms and validation feedback */
+.form-label {
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+}
+
+.form-control,
+.form-select {
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pine);
+    box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.12);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: #198754;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--guras);
+}
+
+.field-error {
+    color: var(--guras);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+
+/* Admin dashboard stat cards */
+.stat-card {
+    background-color: var(--white);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--pine);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    box-shadow: 0 4px 0 rgba(15, 61, 62, 0.08);
+    height: 100%;
+}
+
+.stat-card.stat-pending {
+    border-left-color: var(--sayapatri);
+}
+
+.stat-card.stat-confirmed {
+    border-left-color: #198754;
+}
+
+.stat-card.stat-visited {
+    border-left-color: #4A6F70;
+}
+
+.stat-card.stat-cancelled {
+    border-left-color: var(--guras);
+}
+
+.stat-number {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--pine);
+    line-height: 1.1;
+}
+
+/* Department bar chart (plain divs) */
+.dept-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+}
+
+.dept-bar-label {
+    width: 140px;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+}
+
+.dept-bar-track {
+    flex: 1;
+    height: 14px;
+    background-color: var(--mist);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.dept-bar-fill {
+    height: 100%;
+    background-color: var(--pine);
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+/* Status pills */
+.status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.status-Pending {
+    background-color: #FFF3CC;
+    color: #7A5600;
+}
+
+.status-Confirmed {
+    background-color: #D4F1E3;
+    color: #0F5132;
+}
+
+.status-Visited {
+    background-color: #E2ECEA;
+    color: var(--pine);
+}
+
+.status-Cancelled {
+    background-color: #FADCE6;
+    color: #7A143B;
+}
+
+/* Admin table header */
+.table-pine thead th {
+    background-color: var(--pine);
+    color: var(--white);
+    font-weight: 600;
+    border: none;
+    white-space: nowrap;
+}
+
+/* Live queue page */
+.queue-page {
+    background-color: var(--pine);
+    color: var(--white);
+    flex: 1;
+    padding: 3rem 0;
+}
+
+.queue-page h1,
+.queue-page h2 {
+    color: var(--white);
+}
+
+.queue-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    margin: 2rem 0;
+}
+
+.queue-block-wrap {
+    text-align: center;
+}
+
+.queue-block {
+    width: 82px;
+    height: 105px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.queue-block.serving {
+    background-color: var(--sayapatri);
+    color: var(--ink);
+    height: 125px;
+    width: 92px;
+}
+
+.queue-block.waiting {
+    background-color: #2A5D5E;
+    color: var(--white);
+}
+
+.queue-block.you {
+    background-color: var(--guras);
+    color: var(--white);
+    height: 120px;
+    width: 90px;
+}
+
+.queue-label {
+    font-size: 0.88rem;
+    margin-top: 0.4rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.queue-status-text {
+    color: var(--sayapatri);
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+/* Shared footer */
+.site-footer {
+    background-color: var(--pine-dark);
+    color: rgba(255, 255, 255, 0.88);
+    padding: 1.5rem 0;
+    font-size: 0.95rem;
+}
+
+.footer-brand {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--white);
+}
+
+.footer-note {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Admin login split screen */
+.login-split-left {
+    background-color: var(--pine);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    min-height: 280px;
+}
+
+.login-split-left h2 {
+    color: var(--white);
+}
+
+/* Print CSS: show only the OPD token slip */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .printable-token,
+    .printable-token * {
+        visibility: visible;
+    }
+
+    .printable-token {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Small phone adjustments */
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 2.25rem 0 2.75rem;
+    }
+
+    .token-stack {
+        transform: none;
+        max-width: 280px;
+    }
+
+    .token-back-2 {
+        transform: translate(12px, -8px);
+    }
+
+    .token-back-1 {
+        transform: translate(6px, -4px);
+    }
+
+    .dept-bar-label {
+        width: 105px;
+        font-size: 0.88rem;
+    }
+
+    .queue-block {
+        width: 66px;
+        height: 86px;
+        font-size: 1.5rem;
+    }
+
+    .queue-block.serving,
+    .queue-block.you {
+        width: 74px;
+        height: 98px;
+    }
+}
+
+/* Motion classes (activated in Stage 13 by js/motion.js) */
+@keyframes tokenFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes tokenFlipIn {
+    from { transform: rotateY(90deg); opacity: 0.4; }
+    to { transform: rotateY(0); opacity: 1; }
+}
+
+@keyframes archOpen {
+    from { transform: scale(0.92); opacity: 0.5; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Respect user preference to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .token-stack {
+        transform: none !important;
+    }
+}

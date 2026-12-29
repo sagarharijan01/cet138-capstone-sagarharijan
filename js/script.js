@@ -123,4 +123,92 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    // 5. Live queue polling: fetch() get_queue.php every 10 seconds
+    const liveQueueApp = document.getElementById('liveQueueApp');
+    if (liveQueueApp) {
+        const doctorId = liveQueueApp.getAttribute('data-doctor-id');
+        const yourToken = Number(liveQueueApp.getAttribute('data-your-token'));
+        const queueStrip = document.getElementById('queueStrip');
+        const statusText = document.getElementById('queueStatusText');
+
+        let lastNowServing = null;
+        const initialBlock = document.getElementById('nowServingBlock');
+        if (initialBlock) {
+            lastNowServing = Number(initialBlock.textContent.trim());
+        }
+
+        function padToken(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        function makeBlock(number, cssClass, labelText, id) {
+            const wrap = document.createElement('div');
+            wrap.className = 'queue-block-wrap';
+
+            const block = document.createElement('div');
+            block.className = 'queue-block ' + cssClass;
+            if (id) block.id = id;
+            block.textContent = padToken(number);
+
+            const label = document.createElement('div');
+            label.className = 'queue-label';
+            label.textContent = labelText;
+
+            wrap.appendChild(block);
+            wrap.appendChild(label);
+            return wrap;
+        }
+
+        function refreshQueue() {
+            const url = 'get_queue.php?doctor_id=' + encodeURIComponent(doctorId)
+                      + '&token_no=' + encodeURIComponent(yourToken);
+
+            fetch(url)
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    if (!data.ok || !queueStrip || !statusText) return;
+
+                    if (!data.active) {
+                        statusText.textContent = 'Your appointment has been completed or cancelled.';
+                        return;
+                    }
+
+                    const changed = lastNowServing !== null && data.now_serving !== lastNowServing;
+                    lastNowServing = data.now_serving;
+
+                    // Rebuild queue strip safely using textContent
+                    queueStrip.innerHTML = '';
+
+                    if (data.now_serving !== null && data.now_serving < yourToken) {
+                        queueStrip.appendChild(makeBlock(data.now_serving, 'serving', 'Now serving', 'nowServingBlock'));
+                        data.waiting_tokens.forEach(function (wt) {
+                            queueStrip.appendChild(makeBlock(wt, 'waiting', 'Waiting', ''));
+                        });
+                        queueStrip.appendChild(makeBlock(yourToken, 'you', 'You', ''));
+                    } else {
+                        queueStrip.appendChild(makeBlock(yourToken, 'serving', 'You (Now serving)', 'nowServingBlock'));
+                    }
+
+                    if (changed && window.animateQueueChange) {
+                        window.animateQueueChange();
+                    }
+
+                    if (data.people_ahead === 0) {
+                        statusText.textContent = 'It is your turn now!';
+                    } else if (data.people_ahead === 1) {
+                        statusText.textContent = '1 person is ahead of you';
+                    } else {
+                        statusText.textContent = data.people_ahead + ' people are ahead of you';
+                    }
+                })
+                .catch(function () {
+                    // Keep showing the current numbers if a single poll fails
+                });
+        }
+
+        setInterval(refreshQueue, 10000);
+    }
 });

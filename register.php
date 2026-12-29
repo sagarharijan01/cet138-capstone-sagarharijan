@@ -133,7 +133,7 @@ $insert_stmt->execute([
     (int)$old['age'],
     $old['appointment_date'],
     $old['appointment_time'],
-    substr($old['problem'], 0, 255),
+    mb_substr($old['problem'], 0, 255, 'UTF-8'),
     $token_no
 ]);
 

@@ -124,7 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             (int)$appointment['age'],
             $appointment['appointment_date'],
             $appointment['appointment_time'],
-            substr($appointment['problem'], 0, 255),
+            mb_substr($appointment['problem'], 0, 255, 'UTF-8'),
             $appointment['status'],
             $token_no,
             $id,
